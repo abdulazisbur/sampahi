@@ -1,0 +1,311 @@
+<!DOCTYPE html>
+<html lang="en"><head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+<title>SampahIsasi - Waste Analytics</title>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com" rel="preconnect"/>
+<link crossorigin="" href="https://fonts.gstatic.com" rel="preconnect"/>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800;900&amp;display=swap" rel="stylesheet"/>
+<script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+<script id="tailwind-config">
+        tailwind.config = {
+            theme: {
+                extend: {
+                    colors: {
+                        "primary": "#10b77f",
+                        "primary-light": "#d1fae5", 
+                        "primary-dark": "#047857",
+                        "secondary": "#94a3b8","secondary-light": "#e2e8f0","background": "#f8fafc","card": "#ffffff",
+                        "text-main": "#0f172a","text-body": "#334155","text-muted": "#64748b","danger-bg": "#fef2f2",
+                        "danger-border": "#fecaca",
+                        "danger-text": "#991b1b",
+                    },
+                    fontFamily: {
+                        "display": ["Inter", "sans-serif"]
+                    },
+                    boxShadow: {
+                        'subtle': '0 1px 2px 0 rgba(0, 0, 0, 0.05)',
+                        'card': '0 4px 6px -1px rgba(0, 0, 0, 0.02), 0 2px 4px -1px rgba(0, 0, 0, 0.02)',
+                        'float': '0 10px 15px -3px rgba(0, 0, 0, 0.05), 0 4px 6px -2px rgba(0, 0, 0, 0.025)',
+                    }
+                },
+            },
+        }
+    </script>
+<style>
+        ::-webkit-scrollbar {
+            width: 8px;
+            height: 8px;
+        }
+        ::-webkit-scrollbar-track {
+            background: #f1f5f9;
+        }
+        ::-webkit-scrollbar-thumb {
+            background: #cbd5e1;
+            border-radius: 4px;
+        }
+        ::-webkit-scrollbar-thumb:hover {
+            background: #94a3b8;
+        }
+    </style>
+</head>
+<body class="bg-background text-text-body font-display min-h-screen flex flex-col overflow-x-hidden">
+<header class="flex items-center justify-between whitespace-nowrap border-b border-secondary-light px-4 md:px-10 py-3 bg-white sticky top-0 z-50 shadow-subtle">
+<div class="flex items-center gap-4">
+<div class="size-8 text-primary">
+<svg class="w-full h-full" fill="none" viewBox="0 0 48 48" xmlns="http://www.w3.org/2000/svg">
+<path clip-rule="evenodd" d="M24 4H6V17.3333V30.6667H24V44H42V30.6667V17.3333H24V4Z" fill="currentColor" fill-rule="evenodd"></path>
+</svg>
+</div>
+<h2 class="text-text-main text-lg font-bold leading-tight tracking-[-0.015em]">SampahIsasi</h2>
+</div>
+<div class="hidden md:flex flex-1 justify-end gap-8 items-center">
+<div class="flex items-center gap-9">
+<a class="text-text-muted text-sm font-medium hover:text-primary transition-colors" href="#">Dashboard</a>
+<a class="text-primary text-sm font-bold" href="#">Analytics</a>
+<a class="text-text-muted text-sm font-medium hover:text-primary transition-colors" href="#">Settings</a>
+</div>
+<button class="flex min-w-[84px] cursor-pointer items-center justify-center overflow-hidden rounded-lg h-9 px-4 bg-slate-100 text-text-main hover:bg-slate-200 text-sm font-bold transition-colors">
+<span class="truncate">Log Out</span>
+</button>
+<div class="bg-center bg-no-repeat bg-cover rounded-full size-10 border-2 border-primary-light" style='background-image: url("https://lh3.googleusercontent.com/aida-public/AB6AXuDq2w-Ll54OvynTfJAa1D4XCuEAh3lywYR-HJiTZQVsrIXhOdhZ74OHljInMEZvUIMYNFiUxT0FvF3nCTTh4qRBhkAIlvgoOsPv0Fu_tTppJLllIgzoZKqojzDRs41KOY7IlLWuvGtR14BZGHFLya24oyCqKSeVyl_6Bp2jwfphAJIrXUodlCzxdHIvIZjSrGrzKCH6vKv8am2oG52BsO1C9Tf2Fqugqe-x-Y58Tr_kuSltjrPTewWVQgSdVubZDD_T8uNP1RezxWE");'></div>
+</div>
+<button class="md:hidden text-text-main">
+<span class="material-symbols-outlined">menu</span>
+</button>
+</header>
+<main class="flex-1 w-full max-w-[1400px] mx-auto px-4 md:px-8 py-8 flex flex-col gap-8">
+<div class="flex flex-wrap gap-2 items-center text-sm">
+<a class="text-text-muted hover:text-primary transition-colors font-medium" href="#">Dashboard</a>
+<span class="text-text-muted font-medium material-symbols-outlined text-[16px]">chevron_right</span>
+<span class="text-text-main font-semibold">Statistics</span>
+</div>
+<div class="flex flex-col md:flex-row md:items-end justify-between gap-6">
+<div class="flex flex-col gap-2">
+<h1 class="text-text-main text-3xl md:text-4xl font-black leading-tight tracking-tight">Waste Analytics</h1>
+<p class="text-text-muted text-lg font-normal">Real-time statistics on organic vs inorganic waste classification.</p>
+</div>
+<div class="flex flex-wrap items-end gap-3 w-full md:w-auto">
+<div class="flex flex-col gap-1 w-full sm:w-auto">
+<label class="text-xs font-semibold text-text-muted uppercase tracking-wider">Date Range</label>
+<div class="flex items-center bg-white border border-secondary-light rounded-lg h-10 px-3 w-full sm:w-64 shadow-sm hover:border-primary transition-colors">
+<span class="material-symbols-outlined text-text-muted mr-2 text-[20px]">calendar_month</span>
+<select class="bg-transparent border-none text-text-main text-sm focus:ring-0 w-full p-0 cursor-pointer font-medium outline-none">
+<option>Oct 24 - Oct 30, 2023</option>
+<option>Last 30 Days</option>
+<option>Last 3 Months</option>
+</select>
+</div>
+</div>
+<button class="h-10 px-6 bg-primary hover:bg-primary-dark text-white font-bold text-sm rounded-lg flex items-center gap-2 transition-colors w-full sm:w-auto justify-center shadow-sm shadow-primary/30">
+<span class="material-symbols-outlined text-[20px]">download</span>
+                Export Data
+            </button>
+</div>
+</div>
+<div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-4">
+<div class="bg-card border border-slate-100 rounded-xl p-6 shadow-card hover:shadow-float transition-shadow">
+<div class="flex justify-between items-start mb-4">
+<div class="p-3 bg-primary-light/50 rounded-xl">
+<span class="material-symbols-outlined text-primary text-[24px]">scale</span>
+</div>
+<span class="flex items-center text-emerald-600 text-xs font-bold bg-emerald-50 px-2.5 py-1 rounded-full border border-emerald-100">+5%</span>
+</div>
+<p class="text-text-muted text-sm font-semibold uppercase tracking-wide">Total Waste</p>
+<p class="text-text-main text-3xl font-bold mt-1">1,240 <span class="text-lg font-medium text-text-muted">kg</span></p>
+</div>
+<div class="bg-card border border-slate-100 rounded-xl p-6 shadow-card hover:shadow-float transition-shadow">
+<div class="flex justify-between items-start mb-4">
+<div class="p-3 bg-primary-light/50 rounded-xl">
+<span class="material-symbols-outlined text-primary text-[24px]">qr_code_scanner</span>
+</div>
+<span class="flex items-center text-emerald-600 text-xs font-bold bg-emerald-50 px-2.5 py-1 rounded-full border border-emerald-100">+12%</span>
+</div>
+<p class="text-text-muted text-sm font-semibold uppercase tracking-wide">Items Scanned</p>
+<p class="text-text-main text-3xl font-bold mt-1">8,532</p>
+</div>
+<div class="bg-white border border-red-100 rounded-xl p-6 shadow-card relative overflow-hidden group hover:shadow-float transition-shadow">
+<div class="absolute top-0 right-0 w-20 h-20 bg-red-50 rounded-bl-full -mr-6 -mt-6 transition-transform group-hover:scale-110"></div>
+<div class="flex justify-between items-start mb-4 relative z-10">
+<div class="p-3 bg-red-50 rounded-xl">
+<span class="material-symbols-outlined text-danger-text text-[24px]">recycling</span>
+</div>
+<span class="flex items-center text-danger-text text-xs font-bold bg-red-50 px-2.5 py-1 rounded-full border border-red-100">+8%</span>
+</div>
+<p class="text-text-muted text-sm font-semibold uppercase tracking-wide relative z-10">Plastic Ratio</p>
+<div class="flex items-baseline gap-2 mt-1 relative z-10">
+<p class="text-text-main text-3xl font-bold">42%</p>
+<span class="text-xs font-bold text-danger-text bg-red-50 px-2 py-0.5 rounded">High</span>
+</div>
+</div>
+<div class="bg-card border border-slate-100 rounded-xl p-6 shadow-card hover:shadow-float transition-shadow">
+<div class="flex justify-between items-start mb-4">
+<div class="p-3 bg-primary-light/50 rounded-xl">
+<span class="material-symbols-outlined text-primary text-[24px]">speed</span>
+</div>
+<span class="flex items-center text-emerald-600 text-xs font-bold bg-emerald-50 px-2.5 py-1 rounded-full border border-emerald-100">+2%</span>
+</div>
+<p class="text-text-muted text-sm font-semibold uppercase tracking-wide">Efficiency</p>
+<p class="text-text-main text-3xl font-bold mt-1">98.5%</p>
+</div>
+</div>
+<div class="grid grid-cols-1 lg:grid-cols-3 gap-6">
+<div class="bg-white border border-slate-100 rounded-xl p-6 flex flex-col shadow-card h-[420px]">
+<div class="flex justify-between items-center mb-4">
+<h3 class="text-text-main text-lg font-bold">Waste Composition</h3>
+<button class="text-text-muted hover:text-primary p-1 rounded-full hover:bg-slate-50 transition-colors"><span class="material-symbols-outlined">more_horiz</span></button>
+</div>
+<div class="flex-1 flex items-center justify-center relative">
+<div class="relative w-56 h-56 rounded-full shadow-inner" style="background: conic-gradient(#10b77f 0% 58%, #cbd5e1 58% 100%);">
+<div class="absolute inset-0 m-auto w-36 h-36 bg-white rounded-full flex flex-col items-center justify-center z-10 shadow-sm">
+<span class="text-3xl font-bold text-text-main tracking-tight">1,240</span>
+<span class="text-xs text-text-muted uppercase font-bold tracking-wide mt-1">Total Kg</span>
+</div>
+</div>
+</div>
+<div class="flex justify-center gap-8 mt-6">
+<div class="flex items-center gap-3">
+<span class="w-3 h-3 rounded-full bg-primary shadow-sm ring-2 ring-emerald-50"></span>
+<div>
+<p class="text-sm font-bold text-text-main">Organic</p>
+<p class="text-xs text-text-muted">58%</p>
+</div>
+</div>
+<div class="flex items-center gap-3">
+<span class="w-3 h-3 rounded-full bg-slate-300 shadow-sm ring-2 ring-slate-50"></span>
+<div>
+<p class="text-sm font-bold text-text-main">Inorganic</p>
+<p class="text-xs text-text-muted">42%</p>
+</div>
+</div>
+</div>
+</div>
+<div class="bg-white border border-slate-100 rounded-xl p-6 flex flex-col lg:col-span-2 shadow-card relative overflow-hidden h-[420px]">
+<div class="flex justify-between items-start mb-8">
+<div>
+<h3 class="text-text-main text-lg font-bold">Plastic Usage Monitor</h3>
+<p class="text-sm text-text-muted mt-1">Daily percentage of inorganic waste vs total</p>
+</div>
+<div class="flex items-center gap-2 bg-red-50 px-3 py-1.5 rounded-lg border border-red-100">
+<span class="w-2 h-2 rounded-full bg-danger-text animate-pulse"></span>
+<span class="text-xs text-danger-text font-bold uppercase tracking-wide">Limit: 40%</span>
+</div>
+</div>
+<div class="flex-1 relative flex items-end justify-between gap-3 sm:gap-6 px-4 pt-4 pb-2 w-full">
+<div class="absolute left-0 right-0 bottom-[40%] h-[1px] border-t border-dashed border-red-300 z-0 w-full pointer-events-none flex items-center justify-end">
+<span class="text-[10px] text-red-400 font-bold bg-white px-1 -mt-2 mr-2">Threshold</span>
+</div>
+<div class="flex flex-col items-center gap-3 flex-1 h-full justify-end group">
+<div class="w-full max-w-[48px] bg-slate-100 hover:bg-primary-light rounded-t-lg relative h-[25%] transition-all duration-300 group-hover:h-[26%]">
+<div class="opacity-0 group-hover:opacity-100 absolute -top-10 left-1/2 -translate-x-1/2 bg-text-main text-white text-xs font-bold py-1.5 px-3 rounded shadow-lg transition-opacity duration-200">25%</div>
+</div>
+<span class="text-xs font-semibold text-text-muted">Mon</span>
+</div>
+<div class="flex flex-col items-center gap-3 flex-1 h-full justify-end group">
+<div class="w-full max-w-[48px] bg-slate-100 hover:bg-primary-light rounded-t-lg relative h-[32%] transition-all duration-300 group-hover:h-[33%]">
+<div class="opacity-0 group-hover:opacity-100 absolute -top-10 left-1/2 -translate-x-1/2 bg-text-main text-white text-xs font-bold py-1.5 px-3 rounded shadow-lg transition-opacity duration-200">32%</div>
+</div>
+<span class="text-xs font-semibold text-text-muted">Tue</span>
+</div>
+<div class="flex flex-col items-center gap-3 flex-1 h-full justify-end group">
+<div class="w-full max-w-[48px] bg-slate-100 hover:bg-primary-light rounded-t-lg relative h-[28%] transition-all duration-300 group-hover:h-[29%]">
+<div class="opacity-0 group-hover:opacity-100 absolute -top-10 left-1/2 -translate-x-1/2 bg-text-main text-white text-xs font-bold py-1.5 px-3 rounded shadow-lg transition-opacity duration-200">28%</div>
+</div>
+<span class="text-xs font-semibold text-text-muted">Wed</span>
+</div>
+<div class="flex flex-col items-center gap-3 flex-1 h-full justify-end group">
+<div class="w-full max-w-[48px] bg-slate-100 hover:bg-primary-light rounded-t-lg relative h-[38%] transition-all duration-300 group-hover:h-[39%]">
+<div class="opacity-0 group-hover:opacity-100 absolute -top-10 left-1/2 -translate-x-1/2 bg-text-main text-white text-xs font-bold py-1.5 px-3 rounded shadow-lg transition-opacity duration-200">38%</div>
+</div>
+<span class="text-xs font-semibold text-text-muted">Thu</span>
+</div>
+<div class="flex flex-col items-center gap-3 flex-1 h-full justify-end group">
+<div class="w-full max-w-[48px] bg-danger-bg border border-danger-border hover:bg-red-100 rounded-t-lg relative h-[42%] transition-all duration-300 shadow-[0_0_15px_rgba(254,202,202,0.6)]">
+<div class="opacity-0 group-hover:opacity-100 absolute -top-10 left-1/2 -translate-x-1/2 bg-danger-text text-white text-xs font-bold py-1.5 px-3 rounded shadow-lg transition-opacity duration-200">42%</div>
+</div>
+<span class="text-xs font-bold text-danger-text">Fri</span>
+</div>
+<div class="flex flex-col items-center gap-3 flex-1 h-full justify-end group">
+<div class="w-full max-w-[48px] bg-slate-100 hover:bg-primary-light rounded-t-lg relative h-[35%] transition-all duration-300 group-hover:h-[36%]">
+<div class="opacity-0 group-hover:opacity-100 absolute -top-10 left-1/2 -translate-x-1/2 bg-text-main text-white text-xs font-bold py-1.5 px-3 rounded shadow-lg transition-opacity duration-200">35%</div>
+</div>
+<span class="text-xs font-semibold text-text-muted">Sat</span>
+</div>
+<div class="flex flex-col items-center gap-3 flex-1 h-full justify-end group">
+<div class="w-full max-w-[48px] bg-slate-100 hover:bg-primary-light rounded-t-lg relative h-[30%] transition-all duration-300 group-hover:h-[31%]">
+<div class="opacity-0 group-hover:opacity-100 absolute -top-10 left-1/2 -translate-x-1/2 bg-text-main text-white text-xs font-bold py-1.5 px-3 rounded shadow-lg transition-opacity duration-200">30%</div>
+</div>
+<span class="text-xs font-semibold text-text-muted">Sun</span>
+</div>
+</div>
+</div>
+</div>
+<div class="bg-white border border-slate-100 rounded-xl p-6 shadow-card mb-20">
+<div class="flex flex-wrap justify-between items-center mb-6 gap-4">
+<div>
+<h3 class="text-text-main text-lg font-bold">7-Day Waste Trend</h3>
+<p class="text-sm text-text-muted mt-1">Daily volume trend by waste type (kg)</p>
+</div>
+<div class="flex gap-6">
+<div class="flex items-center gap-2">
+<span class="w-3 h-3 rounded-sm bg-primary opacity-80 ring-1 ring-offset-1 ring-primary/30"></span>
+<span class="text-sm font-medium text-text-body">Organic</span>
+</div>
+<div class="flex items-center gap-2">
+<span class="w-3 h-3 rounded-sm bg-slate-400 opacity-80 ring-1 ring-offset-1 ring-slate-400/30"></span>
+<span class="text-sm font-medium text-text-body">Inorganic</span>
+</div>
+</div>
+</div>
+<div class="w-full h-[280px] relative mt-4 select-none">
+<div class="absolute inset-0 flex flex-col justify-between text-xs text-text-muted font-medium pointer-events-none z-10 pl-8">
+<div class="border-b border-slate-100 w-full h-0 flex items-center relative"><span class="absolute -left-8 text-right w-6">250</span></div>
+<div class="border-b border-slate-100 w-full h-0 flex items-center relative"><span class="absolute -left-8 text-right w-6">200</span></div>
+<div class="border-b border-slate-100 w-full h-0 flex items-center relative"><span class="absolute -left-8 text-right w-6">150</span></div>
+<div class="border-b border-slate-100 w-full h-0 flex items-center relative"><span class="absolute -left-8 text-right w-6">100</span></div>
+<div class="border-b border-slate-100 w-full h-0 flex items-center relative"><span class="absolute -left-8 text-right w-6">50</span></div>
+<div class="border-b border-slate-100 w-full h-0 flex items-center relative"><span class="absolute -left-8 text-right w-6">0</span></div>
+</div>
+<div class="absolute inset-0 z-20 flex items-end ml-8 mb-6"> 
+<div class="absolute inset-0 h-full w-full opacity-60" style="background: linear-gradient(180deg, #94a3b8 0%, rgba(226, 232, 240, 0) 100%); 
+                                            clip-path: polygon(0% 100%, 0% 70%, 16% 65%, 32% 75%, 48% 60%, 64% 50%, 80% 65%, 100% 55%, 100% 100%);">
+</div>
+<div class="absolute inset-0 h-full w-full border-t-[3px] border-slate-400" style="clip-path: polygon(0% 100%, 0% 70%, 16% 65%, 32% 75%, 48% 60%, 64% 50%, 80% 65%, 100% 55%, 100% 100%, 100% 102%, 0% 102%); background: transparent;">
+</div>
+<div class="absolute inset-0 h-full w-full opacity-40" style="background: linear-gradient(180deg, #10b77f 0%, rgba(16, 183, 127, 0) 100%); 
+                                            clip-path: polygon(0% 100%, 0% 40%, 16% 35%, 32% 45%, 48% 30%, 64% 25%, 80% 38%, 100% 30%, 100% 100%);">
+</div>
+<div class="absolute inset-0 h-full w-full border-t-[3px] border-primary" style="clip-path: polygon(0% 100%, 0% 40%, 16% 35%, 32% 45%, 48% 30%, 64% 25%, 80% 38%, 100% 30%, 100% 100%, 100% 102%, 0% 102%); background: transparent;">
+</div>
+</div>
+<div class="absolute bottom-0 left-0 right-0 flex justify-between ml-8 text-xs text-text-muted font-semibold">
+<span>Oct 24</span>
+<span>Oct 25</span>
+<span>Oct 26</span>
+<span>Oct 27</span>
+<span>Oct 28</span>
+<span>Oct 29</span>
+<span>Oct 30</span>
+</div>
+</div>
+</div>
+</main>
+<div class="fixed bottom-6 left-0 right-0 mx-auto max-w-[900px] w-[95%] z-40">
+<div class="bg-danger-bg text-danger-text rounded-xl px-6 py-4 shadow-float border border-danger-border flex flex-col sm:flex-row items-start sm:items-center justify-between gap-4 animate-bounce-subtle">
+<div class="flex items-start sm:items-center gap-4">
+<div class="bg-white p-2 rounded-full shadow-sm">
+<span class="material-symbols-outlined text-[24px]">warning</span>
+</div>
+<div>
+<h4 class="font-bold text-base leading-tight">Alert: Plastic usage exceeds 40% threshold!</h4>
+<p class="text-sm font-medium opacity-90 leading-tight mt-1">Immediate action recommended to reduce inorganic waste output.</p>
+</div>
+</div>
+<button class="w-full sm:w-auto bg-white text-danger-text border border-danger-border px-5 py-2.5 rounded-lg font-bold text-sm whitespace-nowrap hover:bg-red-50 transition-colors shadow-sm">
+            View Details
+        </button>
+</div>
+</div>
+
+</body></html>

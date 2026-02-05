@@ -1,0 +1,179 @@
+<!DOCTYPE html>
+<html lang="en"><head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+<title>SampahIsasi Registration Screen</title>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;900&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+<script id="tailwind-config">
+        tailwind.config = {
+            theme: {
+                extend: {
+                    colors: {
+                        "primary": "#10b981", 
+                        "primary-dark": "#059669",
+                        "background-light": "#ffffff",
+                        "text-dark": "#1e293b",
+                        "text-light": "#64748b",
+                        "card-bg": "#ffffff",
+                    },
+                    fontFamily: {
+                        "display": ["Inter", "sans-serif"]
+                    },
+                    backgroundImage: {
+                        'eco-gradient': 'radial-gradient(circle at 50% 0%, rgba(16, 185, 129, 0.12) 0%, rgba(255, 255, 255, 0) 60%), radial-gradient(circle at 85% 90%, rgba(16, 185, 129, 0.08) 0%, rgba(255, 255, 255, 0) 50%)',
+                    },
+                    boxShadow: {
+                        'soft': '0 10px 40px -10px rgba(0, 0, 0, 0.08)',
+                        'input': '0 1px 2px 0 rgba(0, 0, 0, 0.05)',
+                    }
+                },
+            },
+        }
+    </script>
+<style type="text/tailwindcss">
+        .input-focus-ring:focus-within {
+            box-shadow: 0 0 0 2px rgba(16, 185, 129, 0.2);
+            border-color: #10b981;
+        }
+        .custom-scrollbar::-webkit-scrollbar {
+            width: 4px;
+        }
+        .custom-scrollbar::-webkit-scrollbar-track {
+            background: transparent;
+        }
+        .custom-scrollbar::-webkit-scrollbar-thumb {
+            background: #e2e8f0;
+            border-radius: 10px;
+        }
+    </style>
+</head>
+<body class="font-display bg-background-light text-text-dark min-h-screen selection:bg-primary selection:text-white overflow-x-hidden">
+<div class="fixed inset-0 z-0 pointer-events-none overflow-hidden bg-white">
+<div class="absolute inset-0 bg-eco-gradient"></div>
+<div class="absolute top-[-5%] left-[5%] w-[400px] h-[400px] bg-emerald-100/40 rounded-full blur-[80px]"></div>
+<div class="absolute bottom-[-5%] right-[5%] w-[500px] h-[500px] bg-green-50/60 rounded-full blur-[80px]"></div>
+</div>
+<div class="relative z-10 flex flex-col min-h-screen">
+<div class="w-full px-8 py-6 flex justify-between items-center">
+<div class="flex items-center gap-2">
+<div class="flex items-center justify-center w-8 h-8 rounded-full bg-primary/10 text-primary">
+<span class="material-symbols-outlined text-xl">eco</span>
+</div>
+<span class="font-bold text-lg tracking-tight text-slate-800">SampahIsasi</span>
+</div>
+<div class="hidden sm:block text-xs text-slate-400 font-mono tracking-wider uppercase">Join the Movement</div>
+</div>
+<div class="flex-1 flex items-center justify-center p-4 md:p-8">
+<div class="w-full max-w-[480px] bg-white shadow-soft border border-slate-100 rounded-3xl p-6 sm:p-10 transition-all duration-300">
+<div class="flex flex-col items-center text-center mb-8 gap-3">
+<div class="relative flex items-center justify-center w-14 h-14 rounded-full bg-emerald-50 text-primary border border-emerald-100 shadow-sm">
+<span class="material-symbols-outlined text-3xl">potted_plant</span>
+</div>
+<div>
+<h1 class="text-2xl font-bold text-slate-900 tracking-tight mb-1">Create Account</h1>
+<p class="text-sm text-slate-500">Join our smart waste classification network</p>
+</div>
+</div>
+<form class="flex flex-col gap-4">
+<div class="p-1 bg-slate-50 rounded-xl border border-slate-200 flex relative mb-2">
+<div class="relative flex-1">
+<input class="peer sr-only" id="role-admin" name="role" type="radio" value="admin"/>
+<label class="flex items-center justify-center w-full py-2 px-3 text-xs font-medium text-slate-500 rounded-lg cursor-pointer transition-all duration-200 hover:text-slate-700 peer-checked:bg-white peer-checked:text-primary peer-checked:shadow-sm peer-checked:font-semibold" for="role-admin">
+<span class="material-symbols-outlined text-[16px] mr-2">admin_panel_settings</span>
+                                Admin
+                            </label>
+</div>
+<div class="relative flex-1">
+<input checked="" class="peer sr-only" id="role-operator" name="role" type="radio" value="operator"/>
+<label class="flex items-center justify-center w-full py-2 px-3 text-xs font-medium text-slate-500 rounded-lg cursor-pointer transition-all duration-200 hover:text-slate-700 peer-checked:bg-white peer-checked:text-primary peer-checked:shadow-sm peer-checked:font-semibold" for="role-operator">
+<span class="material-symbols-outlined text-[16px] mr-2">engineering</span>
+                                Operator
+                            </label>
+</div>
+</div>
+<div class="space-y-3 max-h-[400px] overflow-y-auto px-1 custom-scrollbar">
+<div class="group input-focus-ring rounded-xl bg-white border border-slate-200 transition-all hover:border-slate-300">
+<label class="flex items-center px-4 h-12 cursor-text">
+<span class="material-symbols-outlined text-slate-400 mr-3 group-focus-within:text-primary transition-colors text-[20px]">person</span>
+<div class="flex-1 flex flex-col justify-center h-full relative">
+<input class="w-full bg-transparent border-none p-0 text-slate-900 placeholder-transparent focus:ring-0 text-sm peer pt-4 pb-1 h-full" id="fullname" placeholder="Full Name" type="text"/>
+<span class="absolute text-[10px] text-slate-400 transition-all peer-placeholder-shown:text-sm peer-placeholder-shown:top-[14px] peer-focus:top-[4px] peer-focus:text-[10px] peer-focus:text-primary pointer-events-none top-[4px]">Full Name</span>
+</div>
+</label>
+</div>
+<div class="group input-focus-ring rounded-xl bg-white border border-slate-200 transition-all hover:border-slate-300">
+<label class="flex items-center px-4 h-12 cursor-text">
+<span class="material-symbols-outlined text-slate-400 mr-3 group-focus-within:text-primary transition-colors text-[20px]">mail</span>
+<div class="flex-1 flex flex-col justify-center h-full relative">
+<input class="w-full bg-transparent border-none p-0 text-slate-900 placeholder-transparent focus:ring-0 text-sm peer pt-4 pb-1 h-full" id="email" placeholder="Email" type="email"/>
+<span class="absolute text-[10px] text-slate-400 transition-all peer-placeholder-shown:text-sm peer-placeholder-shown:top-[14px] peer-focus:top-[4px] peer-focus:text-[10px] peer-focus:text-primary pointer-events-none top-[4px]">Email</span>
+</div>
+</label>
+</div>
+<div class="group input-focus-ring rounded-xl bg-white border border-slate-200 transition-all hover:border-slate-300">
+<label class="flex items-center px-4 h-12 cursor-text">
+<span class="material-symbols-outlined text-slate-400 mr-3 group-focus-within:text-primary transition-colors text-[20px]">alternate_email</span>
+<div class="flex-1 flex flex-col justify-center h-full relative">
+<input class="w-full bg-transparent border-none p-0 text-slate-900 placeholder-transparent focus:ring-0 text-sm peer pt-4 pb-1 h-full" id="username" placeholder="Username" type="text"/>
+<span class="absolute text-[10px] text-slate-400 transition-all peer-placeholder-shown:text-sm peer-placeholder-shown:top-[14px] peer-focus:top-[4px] peer-focus:text-[10px] peer-focus:text-primary pointer-events-none top-[4px]">Username</span>
+</div>
+</label>
+</div>
+<div class="group input-focus-ring rounded-xl bg-white border border-slate-200 transition-all hover:border-slate-300 relative">
+<label class="flex items-center px-4 h-12 cursor-text">
+<span class="material-symbols-outlined text-slate-400 mr-3 group-focus-within:text-primary transition-colors text-[20px]">lock</span>
+<div class="flex-1 flex flex-col justify-center h-full relative">
+<input class="w-full bg-transparent border-none p-0 text-slate-900 placeholder-transparent focus:ring-0 text-sm peer pt-4 pb-1 h-full" id="password" placeholder="Password" type="password"/>
+<span class="absolute text-[10px] text-slate-400 transition-all peer-placeholder-shown:text-sm peer-placeholder-shown:top-[14px] peer-focus:top-[4px] peer-focus:text-[10px] peer-focus:text-primary pointer-events-none top-[4px]">Password</span>
+</div>
+</label>
+</div>
+<div class="group input-focus-ring rounded-xl bg-white border border-slate-200 transition-all hover:border-slate-300 relative">
+<label class="flex items-center px-4 h-12 cursor-text">
+<span class="material-symbols-outlined text-slate-400 mr-3 group-focus-within:text-primary transition-colors text-[20px]">lock_reset</span>
+<div class="flex-1 flex flex-col justify-center h-full relative">
+<input class="w-full bg-transparent border-none p-0 text-slate-900 placeholder-transparent focus:ring-0 text-sm peer pt-4 pb-1 h-full" id="confirm-password" placeholder="Confirm Password" type="password"/>
+<span class="absolute text-[10px] text-slate-400 transition-all peer-placeholder-shown:text-sm peer-placeholder-shown:top-[14px] peer-focus:top-[4px] peer-focus:text-[10px] peer-focus:text-primary pointer-events-none top-[4px]">Confirm Password</span>
+</div>
+</label>
+</div>
+</div>
+<div class="mt-4">
+<button class="relative overflow-hidden group w-full h-12 rounded-xl bg-primary hover:bg-emerald-600 text-white font-semibold text-base transition-all shadow-lg shadow-emerald-200 hover:shadow-emerald-300 active:scale-[0.98]" type="submit">
+<span class="relative flex items-center justify-center gap-2">
+                                Create Account
+                                <span class="material-symbols-outlined text-lg">person_add</span>
+</span>
+</button>
+</div>
+</form>
+<div class="mt-6 text-center">
+<p class="text-sm text-slate-500">
+                        Already have an account? 
+                        <a class="text-primary hover:text-primary-dark font-semibold transition-colors" href="#">Login</a>
+</p>
+</div>
+<div class="mt-8 pt-6 border-t border-slate-100 text-center">
+<p class="text-[10px] text-slate-400 leading-relaxed">
+                        By signing up, you agree to our 
+                        <a class="text-slate-600 hover:text-primary hover:underline" href="#">Terms of Service</a> 
+                        and 
+                        <a class="text-slate-600 hover:text-primary hover:underline" href="#">Privacy Policy</a>.
+                    </p>
+</div>
+</div>
+</div>
+<div class="w-full px-8 py-4 flex justify-center sm:justify-end">
+<div class="flex items-center gap-3 px-4 py-2 rounded-full bg-white border border-slate-200 shadow-sm">
+<div class="relative flex h-2 w-2">
+<span class="animate-ping absolute inline-flex h-full w-full rounded-full bg-primary opacity-75"></span>
+<span class="relative inline-flex rounded-full h-2 w-2 bg-primary"></span>
+</div>
+<span class="text-[10px] font-bold text-slate-500 tracking-widest uppercase">Nodes Connected</span>
+</div>
+</div>
+</div>
+
+</body></html>

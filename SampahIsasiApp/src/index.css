@@ -1,0 +1,80 @@
+@import "tailwindcss";
+
+@layer utilities {
+    .input-focus-ring:focus-within {
+        box-shadow: 0 0 0 2px rgba(16, 185, 129, 0.2);
+        border-color: #10b981;
+    }
+}
+
+/* Animations from Live Detection HTML */
+@keyframes scan {
+    0% {
+        top: 0;
+        opacity: 0;
+    }
+
+    10% {
+        opacity: 1;
+    }
+
+    90% {
+        opacity: 1;
+    }
+
+    100% {
+        top: 100%;
+        opacity: 0;
+    }
+}
+
+@keyframes pulse-custom {
+
+    0%,
+    100% {
+        opacity: 0.6;
+        transform: scale(1);
+    }
+
+    50% {
+        opacity: 1;
+        transform: scale(1.2);
+    }
+}
+
+.scan-line {
+    position: absolute;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 4px;
+    background: linear-gradient(90deg, transparent, #10b981, transparent);
+    animation: scan 3s linear infinite;
+    box-shadow: 0 0 10px #10b981;
+}
+
+.neural-node {
+    animation: pulse-custom 2s infinite ease-in-out;
+}
+
+@keyframes float {
+    0% {
+        transform: translateY(0px);
+    }
+
+    50% {
+        transform: translateY(-20px);
+    }
+
+    100% {
+        transform: translateY(0px);
+    }
+}
+
+.floating-blob-1 {
+    animation: float 8s ease-in-out infinite;
+}
+
+.floating-blob-2 {
+    animation: float 10s ease-in-out infinite reverse;
+}
